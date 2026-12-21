@@ -1,0 +1,51 @@
+{
+  "id": "biotwin-athlete-os",
+  "title": "BioTwin Athlete OS",
+  "tagline": "Rassemble tes capteurs d'endurance dans un jumeau physiologique 3D qui te dit chaque matin quoi faire — et pourquoi.",
+  "category": "Santé / Sport / Dépassement de soi",
+  "status": "LIVE_DEMO_READY",
+  "version": "3.1.0",
+  "stack": [
+    "Next.js 14 (App Router)",
+    "React 18",
+    "TypeScript 5 (Strict)",
+    "Three.js (WebGL)",
+    "Tailwind CSS 3",
+    "FastAPI (Python 3.12+)",
+    "NumPy & SciPy",
+    "SQLite3 (WAL)",
+    "pnpm Monorepo"
+  ],
+  "highlights": [
+    "8 modules OS navigables par onglets, fenêtres flottantes et palette Ctrl+K (Cockpit 3D, Santé, Analytics Pro, Séances LED, Plan 27 sem, Fuel/Habitudes, Athlete Brain, Hub 8 sources)",
+    "Personnage humain 3D WebGL (Three.js) personnalisable façon jeu vidéo (silhouette, pose, taille, muscle, teint, coiffure, tenue, calques X-Ray & zoom par zone)",
+    "Sommeil 7 nuits & hypnogramme SVG ultradien (Profond / Léger / Paradoxal / Éveillé) + codes couleur officiels Garmin (VO2max & FC Z1–Z5)",
+    "Fresque Heatmap 90j compacte 30×3 (Activité | Intensité), 13 popovers explicatifs au survol/clic, Mix de charge TRIMP coaché (/100) et Fuel adaptatif",
+    "5 thèmes sémantiques live (Glass, Night, Kinetic, Editorial, Calm), overlay Ignitron X-Ray (#0D99FF), responsive Mobile/Tablette/PC & Studio de personnalisation",
+    "Auth hybride HttpOnly + fallback démo déterministe Portfolio-First (0 crash sans backend Python ni base de données)"
+  ],
+  "metrics": {
+    "modules": 8,
+    "themes": 5,
+    "maxLinesPerFile": 120,
+    "typescriptAnyCount": 0,
+    "pytestPassed": 34
+  },
+  "demoUrl": "/app?demo=1",
+  "showcasePath": "/showcase",
+  "repoUrl": "https://github.com/maximelrnt/biotwin-athlete-os",
+  "screenshots": [
+    {
+      "src": "/portfolio/twin-cardio-kinetic.png",
+      "alt": "Jumeau Numérique 3D anatomique calque Cardio en thème Kinetic"
+    },
+    {
+      "src": "/portfolio/sleep-hypnogram.png",
+      "alt": "Détail sommeil 7 nuits et hypnogramme SVG ultradien (Profond, Léger, Paradoxal, Éveillé)"
+    },
+    {
+      "src": "/portfolio/xray-home.png",
+      "alt": "Cockpit BioTwin OS avec overlay Ignitron X-Ray multi-agents #0D99FF"
+    }
+  ]
+}

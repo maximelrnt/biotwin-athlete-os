@@ -1,0 +1,37 @@
+# ANTIGRAVITY CODING RULES
+
+1. ISOLATION DES FICHIERS & GRANULARITÉ
+- Interdiction formelle de regrouper plusieurs composants ou fonctions dans un seul fichier.
+- Chaque nouvelle fonctionnalité doit être divisée en:
+  - domain (formules pures, entités)
+  - application (cas d'usage)
+  - presentation (composants UI isolés: atoms, molecules, organisms)
+- Limite stricte: 120 lignes de code maximum par fichier.
+
+2. STANDARDS DE TYPAGE & IMPORTS
+- Pas de type 'any'.
+- Tout échange de données entre le frontend et le backend doit obligatoirement utiliser les DTOs déclarés dans packages/shared-types.
+
+3. SÉPARATION DES RESPONSABILITÉS
+- Le backend FastAPI n'exécute pas de calculs directs dans les routeurs: il délègue à domain/ ou application/.
+- Le frontend React n'effectue pas d'appels réseau dans les composants graphiques: il passe par des hooks et des adapters dédiés.
+
+4. TRAÇABILITÉ & MISE À JOUR AUTOMATIQUE DU README
+- À la fin de CHAQUE modification du codebase (création, édition, suppression de fichier, ou changement de configuration/dépendance), l'agent DOIT obligatoirement mettre à jour `README.md` avant de clôturer sa réponse :
+  1. Exécuter `node scripts/readme/sync.mjs` (ou `pnpm readme:sync`) pour régénérer automatiquement les blocs `<!-- AUTO:* -->` (statut Git, arborescence réelle, inventaire des routes FastAPI, modèles Python, DTOs `@biotwin/shared-types`, composants UI et stack).
+  2. Mettre à jour manuellement les blocs `<!-- PROGRESS:START -->...<!-- PROGRESS:END -->` (phase en cours et cases `[x]`/`[ ]`) et ajouter une ligne datée en haut de `<!-- PROGRESS-LOG:START -->...<!-- PROGRESS-LOG:END -->` décrivant ce qui vient d'être modifié et où en est le projet.
+- Ne jamais modifier manuellement l'intérieur des balises `<!-- AUTO:*:START -->...<!-- AUTO:*:END -->` : elles sont gérées exclusivement par `scripts/readme/sync.mjs`.
+
+5. SKILLS LOCAUX DISPONIBLES (PHASE V3)
+- Auto-découverte Antigravity configurée via `.agents/skills.json` pointant vers `skills/`.
+- Avant d'exécuter une tâche relevant d'un de ces domaines, l'agent DOIT obligatoirement lire le fichier `SKILL.md` correspondant :
+  - Recherche concurrentielle UX & paywalls : `skills/competitive-ux-researcher/SKILL.md`
+  - Conformité Design System Figma, 5 thèmes, `tabular-nums`, LED & X-Ray `#0D99FF` : `skills/figma-design-system-enforcer/SKILL.md`
+  - Page de garde / Hero à conversion & démo live : `skills/conversion-landing-craft/SKILL.md`
+  - Auth Next.js 14 & adapter hybride Mode Démo Portfolio-First : `skills/auth-and-demo-architect/SKILL.md`
+  - Auto-critique UX obligatoire en 2 passes (`AGENT_WORKLOG.md`) : `skills/agentic-ux-critic/SKILL.md`
+  - Déploiement monorepo `pnpm` sur Vercel & fallback Python : `skills/vercel-monorepo-deployer/SKILL.md`
+  - Étude de cas `/showcase` & `portfolio-manifest.json` : `skills/portfolio-case-study-builder/SKILL.md`
+
+6. MÉMOIRE PERSISTANTE
+- En début de chaque session, vérifier et relire `docs/v3/AGENT_WORKLOG.md` s'il existe afin de reprendre les hypothèses, défauts ouverts et décisions UX des sessions précédentes.
