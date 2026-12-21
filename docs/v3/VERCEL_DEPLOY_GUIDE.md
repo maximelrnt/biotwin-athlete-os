@@ -7,10 +7,10 @@ Ce guide décrit les étapes exactes pour déployer **BioTwin Athlete OS** sur *
 ## 1. Déploiement en 2 minutes sur Vercel (GitHub → Vercel)
 
 1. Connecte-toi sur [vercel.com/new](https://vercel.com/new) et importe le dépôt GitHub `maximelrnt/biotwin-athlete-os`.
-2. **Root Directory** : laisse la racine du dépôt (`.`). Le fichier [vercel.json](../../vercel.json) pilote tout automatiquement :
-   - `installCommand`: `corepack pnpm install --frozen-lockfile`
-   - `buildCommand`: `corepack pnpm --filter web build`
-   - `outputDirectory`: `apps/web/.next`
+2. **Root Directory** : sélectionne **`apps/web`** (obligatoire pour la détection Next.js dans un monorepo `pnpm`, en laissant activée l'option *« Include source files outside of the Root Directory in the Build Step »*). Le fichier [apps/web/vercel.json](../../apps/web/vercel.json) pilote tout automatiquement :
+   - `installCommand`: `cd ../.. && corepack pnpm install --frozen-lockfile`
+   - `buildCommand`: `cd ../.. && corepack pnpm --filter web build`
+   - `outputDirectory`: `.next`
    - **Headers & CORS intégrés** : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` + `Access-Control-Allow-Origin: *` sur `/portfolio-manifest.json` et `/portfolio/*` (prêt pour ton futur portfolio parent).
 3. **Node.js Version** : `20.x` LTS (ou `22.x`).
 4. **Variables d'environnement** (voir [.env.example](../../.env.example)) :

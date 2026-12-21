@@ -93,8 +93,8 @@ node scripts/readme/sync.mjs
 | Indicateur | Valeur actuelle |
 | :--- | :--- |
 | **Branche Git** | `main` |
-| **Dernier commit** | f0c182a — feat: BioTwin Athlete OS v3.1 (initial public release) (2026-12-21) |
-| **Commits / Fichiers actifs** | 1 commit(s) · 295 fichier(s) |
+| **Dernier commit** | 37518f1 — fix(vercel): add apps/web/vercel.json for pnpm monorepo Next.js detection (2026-12-21) |
+| **Commits / Fichiers actifs** | 2 commit(s) · 296 fichier(s) |
 | **Modifications locales en cours** | 0 fichier(s) non commité(s) |
 | **Dernière synchronisation** | 2026-12-21 |
 <!-- AUTO:STATUS:END -->
@@ -443,7 +443,8 @@ biotwin-athlete-os/
 │       ├── package.json
 │       ├── postcss.config.mjs
 │       ├── tailwind.config.ts
-│       └── tsconfig.json
+│       ├── tsconfig.json
+│       └── vercel.json
 ├── docs/
 │   ├── design-system/
 │   │   └── DESIGN_SYSTEM_RULES.md
@@ -923,6 +924,7 @@ biotwin-athlete-os/
 ## 📝 Journal des modifications & Suivi détaillé
 
 <!-- PROGRESS-LOG:START -->
+- **2026-12-21** — Fix Vercel `NEXT_NO_VERSION` (monorepo `pnpm`) : Ajout de `apps/web/vercel.json` (`installCommand`/`buildCommand` via `cd ../..`, `outputDirectory: ".next"`, headers sécurité + CORS) et mise à jour de `docs/v3/VERCEL_DEPLOY_GUIDE.md` (`Root Directory = apps/web`).
 - **2026-12-20** — Durcissement Vercel & Blueprint Portfolio (`PR #30`) : Headers sécurité & CORS cross-origin sur `/portfolio-manifest.json` et `/portfolio/*` dans `vercel.json`, helper `siteUrls.ts` (auto-détection `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` & validation `NEXT_PUBLIC_PORTFOLIO_URL`), CORS FastAPI piloté par `CORS_ORIGINS`, manifeste `v3.1.0` + 3e capture `sleep-hypnogram.png`, `/showcase` actualisé et `docs/v3/PARENT_PORTFOLIO_BLUEPRINT.md`.
 - **2026-12-20** — Nettoyage global & README cohérent (`PR #29`) : Suppression des 7 fichiers morts du rendu fil de fer 2D (`twinBodySilhouette`, `twinGeometry`, `twinInternalAnatomy`, `twinLayerRenderers`, `twinOrganRenderer`, `twinProjection`, `twinRenderer`), allègement de `twinCamera.ts`, rapatriement de `.venv` à la racine, purge de 29 worktrees obsolètes (`~9,2 Go` libérés) + 29 branches locales fusionnées, et refonte du `README.md` reflétant exactement l'état actuel (`PR #1 → #29`).
 - **2026-12-20** — Fuel Adaptatif & Données Perso (`PR #28`) : Ajout de `fuelNeedsPlanner.ts` et `FuelPersonalPlannerCard` (saisie manuelle poids, séance/durée, volume hebdo et phase `Base/Build/Peak/Affûtage` sauvegardée en `localStorage`) câblés en direct dans `LifestylePanel`.
@@ -945,5 +947,6 @@ biotwin-athlete-os/
 ### Derniers commits Git
 
 <!-- AUTO:GITLOG:START -->
-- `f0c182a` (2026-12-21) — feat: BioTwin Athlete OS v3.1 (initial public release)
+- `37518f1` (2026-12-21) — fix(vercel): add apps/web/vercel.json for pnpm monorepo Next.js detection
+- `702146b` (2026-12-21) — feat: BioTwin Athlete OS v3.1 (initial public release)
 <!-- AUTO:GITLOG:END -->
