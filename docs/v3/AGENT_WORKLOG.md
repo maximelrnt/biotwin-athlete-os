@@ -258,3 +258,18 @@
 - **Auto-critique UX (2 passes) :**
   - Passe 1 : `twin-cardio-kinetic.png` + `xray-home.png` + `sleep-hypnogram.png` forment une galerie cohérente 3 colonnes `16:10` sur desktop et empilée proprement sur mobile.
   - Passe 2 : validation `https://`/`http://` sur `NEXT_PUBLIC_PORTFOLIO_URL` + `rel="noopener noreferrer"`, zéro couleur hex codée en dur dans `showcase`/`landing`.
+
+
+## PR #15–#16 (Complément `/goal`) — Playlist BioTwin Interactive & Audit E2E Final (`v3.2.0`)
+- **Objectif :** Compléter la dernière exigence manquante de la Phase v3 : la **Playlist BioTwin** (4 épisodes interactifs) sur `/showcase`, sa déclaration dans `apps/web/public/portfolio-manifest.json` et son rendu dans le projet `maximelrnt/portfolio`.
+- **Fichiers livrés :**
+  - `apps/web/src/modules/showcase/domain/biotwinPlaylist.ts` (4 épisodes : `01 · BioTwin OS`, `02 · Le Jumeau 3D & la Science Endurance` `#twin3d`, `03 · Mode Ignitron X-Ray (#0D99FF)` `#xray`, `04 · « Ta Semaine, en Une Lettre »` `#letter`).
+  - `apps/web/src/modules/showcase/presentation/molecules/PlaylistEpisodeNav.tsx` (navigation sticky 4 épisodes, cibles tactiles `>= 44 px`).
+  - `apps/web/src/modules/showcase/presentation/organisms/ShowcasePlaylistSection.tsx` (4 chapitres interactifs + toggle live `biotwin:toggle-xray` pour `#0D99FF`).
+  - `apps/web/src/modules/xray-agents/presentation/organisms/AgentXRayOverlay.tsx` (écouteur `biotwin:toggle-xray`).
+  - `apps/web/public/portfolio-manifest.json` (`v3.2.0` + tableau `playlist` 4 épisodes).
+  - `services/physiological-engine/tests/architecture/test_codebase_rules.py` (assertions `playlist` 4 épisodes + ancres `#os/#twin3d/#xray/#letter`).
+  - Dépôt frère `maximelrnt/portfolio` : `PlaylistEpisodesStrip.tsx` + hydratation `manifest.playlist` sur `/projects/[id]`.
+- **Auto-critique UX (2 passes `agentic-ux-critic`) :**
+  - **Passe 1 (diagnostic) :** `ShowcasePlaylistSection.tsx` dépassait de 4 lignes le plafond architectural (`124` lignes) détecté par `test_all_source_files_respect_120_line_ceiling` ; les ancres avaient besoin de `scroll-mt-36` pour ne pas être masquées par les 2 barres sticky.
+  - **Passe 2 (corrections vérifiées) :** `ShowcasePlaylistSection.tsx` raccourci à `106` lignes, `scroll-mt-36` présent sur les 4 sections, `34/34 pytest` verts, `tsc --noEmit` exit `0`, `next build` `18/18` pages, E2E navigateur complet validé (`/` → 5 thèmes → `/app?demo=1` 8 modules → `/login` → `/showcase` 4 épisodes + `X-Ray ON` `8 agents | 14 layers` → Portfolio `/projects/biotwin-athlete-os`), **0 erreur console**, **0 HTTP 4xx/5xx**.

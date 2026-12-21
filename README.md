@@ -1,4 +1,4 @@
-# BioTwin Athlete OS (`bio_athlete`)
+# BioTwin Athlete OS (`biotwin-athlete-os`)
 
 > **Rassemble tes capteurs d'endurance dans un jumeau physiologique 3D qui te dit chaque matin quoi faire — et pourquoi.**
 
@@ -93,8 +93,8 @@ node scripts/readme/sync.mjs
 | Indicateur | Valeur actuelle |
 | :--- | :--- |
 | **Branche Git** | `main` |
-| **Dernier commit** | 37518f1 — fix(vercel): add apps/web/vercel.json for pnpm monorepo Next.js detection (2026-12-21) |
-| **Commits / Fichiers actifs** | 2 commit(s) · 296 fichier(s) |
+| **Dernier commit** | f0557ed — feat(showcase): add interactive 4-episode Playlist BioTwin and v3.2.0 manifest (2026-12-21) |
+| **Commits / Fichiers actifs** | 3 commit(s) · 299 fichier(s) |
 | **Modifications locales en cours** | 0 fichier(s) non commité(s) |
 | **Dernière synchronisation** | 2026-12-21 |
 <!-- AUTO:STATUS:END -->
@@ -393,10 +393,14 @@ biotwin-athlete-os/
 │       │   │   │           └── RacePlanPanel.tsx
 │       │   │   ├── showcase/
 │       │   │   │   ├── domain/
+│       │   │   │   │   ├── biotwinPlaylist.ts
 │       │   │   │   │   └── siteUrls.ts
 │       │   │   │   └── presentation/
+│       │   │   │       ├── molecules/
+│       │   │   │       │   └── PlaylistEpisodeNav.tsx
 │       │   │   │       └── organisms/
-│       │   │   │           └── ShowcaseCaseStudy.tsx
+│       │   │   │           ├── ShowcaseCaseStudy.tsx
+│       │   │   │           └── ShowcasePlaylistSection.tsx
 │       │   │   ├── twin/
 │       │   │   │   ├── application/
 │       │   │   │   │   └── hooks/
@@ -885,7 +889,9 @@ biotwin-athlete-os/
 - `apps/web/src/modules/race-plan/presentation/molecules/TestedZonesCard.tsx`
 - `apps/web/src/modules/race-plan/presentation/molecules/WeeklyColumnsGrid.tsx`
 - `apps/web/src/modules/race-plan/presentation/organisms/RacePlanPanel.tsx`
+- `apps/web/src/modules/showcase/presentation/molecules/PlaylistEpisodeNav.tsx`
 - `apps/web/src/modules/showcase/presentation/organisms/ShowcaseCaseStudy.tsx`
+- `apps/web/src/modules/showcase/presentation/organisms/ShowcasePlaylistSection.tsx`
 - `apps/web/src/modules/twin/presentation/atoms/SourceBadge.tsx`
 - `apps/web/src/modules/twin/presentation/molecules/ReadinessKpiStrip.tsx`
 - `apps/web/src/modules/twin/presentation/organisms/BioTwinWorkspace.tsx`
@@ -924,6 +930,7 @@ biotwin-athlete-os/
 ## 📝 Journal des modifications & Suivi détaillé
 
 <!-- PROGRESS-LOG:START -->
+- **2026-12-21** — Playlist BioTwin Interactive & Audit E2E Final (`v3.2.0`) : Ajout de la **Playlist BioTwin** en 4 chapitres interactifs sur `/showcase` (`#os`, `#twin3d`, `#xray` avec toggle live Ignitron X-Ray `#0D99FF`, `#letter` éditorial), déclaration `playlist` dans `portfolio-manifest.json`, extension de `test_codebase_rules.py`, intégration dans `maximelrnt/portfolio` et validation E2E navigateur complète (`0` erreur console / `0` 4xx-5xx).
 - **2026-12-21** — Fix Vercel `NEXT_NO_VERSION` (monorepo `pnpm`) : Ajout de `apps/web/vercel.json` (`installCommand`/`buildCommand` via `cd ../..`, `outputDirectory: ".next"`, headers sécurité + CORS) et mise à jour de `docs/v3/VERCEL_DEPLOY_GUIDE.md` (`Root Directory = apps/web`).
 - **2026-12-20** — Durcissement Vercel & Blueprint Portfolio (`PR #30`) : Headers sécurité & CORS cross-origin sur `/portfolio-manifest.json` et `/portfolio/*` dans `vercel.json`, helper `siteUrls.ts` (auto-détection `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` & validation `NEXT_PUBLIC_PORTFOLIO_URL`), CORS FastAPI piloté par `CORS_ORIGINS`, manifeste `v3.1.0` + 3e capture `sleep-hypnogram.png`, `/showcase` actualisé et `docs/v3/PARENT_PORTFOLIO_BLUEPRINT.md`.
 - **2026-12-20** — Nettoyage global & README cohérent (`PR #29`) : Suppression des 7 fichiers morts du rendu fil de fer 2D (`twinBodySilhouette`, `twinGeometry`, `twinInternalAnatomy`, `twinLayerRenderers`, `twinOrganRenderer`, `twinProjection`, `twinRenderer`), allègement de `twinCamera.ts`, rapatriement de `.venv` à la racine, purge de 29 worktrees obsolètes (`~9,2 Go` libérés) + 29 branches locales fusionnées, et refonte du `README.md` reflétant exactement l'état actuel (`PR #1 → #29`).
@@ -941,12 +948,13 @@ biotwin-athlete-os/
 - **2026-12-20** — BioTwin Athlete OS v3 (`PR #10 → #17`) : 7 skills locaux, recherche concurrentielle, Hero `/`, Auth hybride & Onboarding, `MorningReadinessBrief` & `GoalLoadSimulator`, config Vercel & Fallback Démo, `/showcase` & `portfolio-manifest.json`, audit E2E & `VERCEL_DEPLOY_GUIDE.md`.
 - **2026-12-20** — BioTwin Athlete OS v2 (`PR #2 → #9`) : 5 thèmes live, moteur endurance Python, Analytics Pro SVG, Race Plan 27 sem, LED Dot-Matrix, Fueling & Lettre hebdo, Athlete Brain, Ignitron X-Ray `#0D99FF` et Design System Rules Figma MCP.
 - **2026-11-26** — Phase 1 (`PR #1`) : Hub multi-apps (8 sources), SQLite WAL, ingestion CSV/URL anti-SSRF/API et Atelier de Fusion.
-- **2026-11-11** — Initialisation du monorepo (`bio_athlete`), automatisation `README.md` (`scripts/readme/sync.mjs`) et socle FastAPI / Next.js 14.
+- **2026-11-11** — Initialisation du monorepo (`biotwin-athlete-os`), automatisation `README.md` (`scripts/readme/sync.mjs`) et socle FastAPI / Next.js 14.
 <!-- PROGRESS-LOG:END -->
 
 ### Derniers commits Git
 
 <!-- AUTO:GITLOG:START -->
-- `37518f1` (2026-12-21) — fix(vercel): add apps/web/vercel.json for pnpm monorepo Next.js detection
+- `f0557ed` (2026-12-21) — feat(showcase): add interactive 4-episode Playlist BioTwin and v3.2.0 manifest
+- `d894c96` (2026-12-21) — fix(vercel): add apps/web/vercel.json for pnpm monorepo Next.js detection
 - `702146b` (2026-12-21) — feat: BioTwin Athlete OS v3.1 (initial public release)
 <!-- AUTO:GITLOG:END -->

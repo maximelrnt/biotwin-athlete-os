@@ -17,6 +17,12 @@ export function AgentXRayOverlay() {
   const [viewport, setViewport] = useState({ w: 1280, h: 720 });
 
   useEffect(() => {
+    const handleExternalToggle = () => setXrayEnabled((v) => !v);
+    window.addEventListener('biotwin:toggle-xray', handleExternalToggle);
+    return () => window.removeEventListener('biotwin:toggle-xray', handleExternalToggle);
+  }, []);
+
+  useEffect(() => {
     if (!xrayEnabled) return;
     const updateScan = () => {
       setLayers(scanBtLayers());

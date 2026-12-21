@@ -83,6 +83,12 @@ def test_v3_routes_and_portfolio_manifest_valid() -> None:
     for shot in manifest["screenshots"]:
         shot_file = REPO_ROOT / "apps" / "web" / "public" / shot["src"].lstrip("/")
         assert shot_file.is_file(), f"Missing screenshot referenced in manifest: {shot['src']}"
+    playlist = manifest.get("playlist", [])
+    assert len(playlist) == 4, "Manifest must declare the 4-episode Playlist BioTwin"
+    assert [ep["anchor"] for ep in playlist] == ["#os", "#twin3d", "#xray", "#letter"]
+    pl_tsx = (REPO_ROOT / "apps" / "web" / "src" / "modules" / "showcase" / "presentation" / "organisms" / "ShowcasePlaylistSection.tsx").read_text(encoding="utf-8")
+    for anchor in ('id="os"', 'id="twin3d"', 'id="xray"', 'id="letter"'):
+        assert anchor in pl_tsx, f"Showcase missing playlist anchor: {anchor}"
     vercel_cfg = json.loads((REPO_ROOT / "vercel.json").read_text(encoding="utf-8"))
     header_sources = {h["source"] for h in vercel_cfg.get("headers", [])}
     assert "/portfolio-manifest.json" in header_sources, "Missing CORS header rule for /portfolio-manifest.json"

@@ -2,9 +2,9 @@
   "id": "biotwin-athlete-os",
   "title": "BioTwin Athlete OS",
   "tagline": "Rassemble tes capteurs d'endurance dans un jumeau physiologique 3D qui te dit chaque matin quoi faire — et pourquoi.",
-  "category": "Santé / Sport / Dépassement de soi",
+  "category": "Corps & Performance / Santé / Sport / Dépassement de soi",
   "status": "LIVE_DEMO_READY",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "stack": [
     "Next.js 14 (App Router)",
     "React 18",
@@ -27,10 +27,53 @@
   "metrics": {
     "modules": 8,
     "themes": 5,
+    "playlistEpisodes": 4,
     "maxLinesPerFile": 120,
     "typescriptAnyCount": 0,
     "pytestPassed": 34
   },
+  "playlist": [
+    {
+      "id": "os",
+      "episodeNumber": "01",
+      "title": "01 · BioTwin OS",
+      "anchor": "#os",
+      "summary": "Expérience complète en 8 modules unifiés, 5 thèmes sémantiques en direct et mode Démo sans inscription.",
+      "highlightMetric": "8 modules · 5 thèmes",
+      "ctaLabel": "Explorer en Mode Démo",
+      "ctaPath": "/app?demo=1"
+    },
+    {
+      "id": "twin3d",
+      "episodeNumber": "02",
+      "title": "02 · Le Jumeau 3D & la Science Endurance",
+      "anchor": "#twin3d",
+      "summary": "Personnage humain 3D WebGL (Three.js) pulsant à la FC de repos couplé aux courbes SVG CTL/ATL/TSB et ACWR.",
+      "highlightMetric": "ACWR 1.04 · 49 bpm",
+      "ctaLabel": "Ouvrir Analytics Pro",
+      "ctaPath": "/showcase#twin3d"
+    },
+    {
+      "id": "xray",
+      "episodeNumber": "03",
+      "title": "03 · Mode Ignitron X-Ray (#0D99FF)",
+      "anchor": "#xray",
+      "summary": "Overlay d'inspection temps réel des 8 agents, boîtes englobantes W×H, règles px et audit architectural strict.",
+      "highlightMetric": "8 agents · ≤ 120 lignes",
+      "ctaLabel": "Activer X-Ray en direct",
+      "ctaPath": "/showcase#xray"
+    },
+    {
+      "id": "letter",
+      "episodeNumber": "04",
+      "title": "04 · \"Ta Semaine, en Une Lettre\"",
+      "anchor": "#letter",
+      "summary": "Narration humaine et éditoriale qui traduit les signaux physiologiques bruts en décisions simples chaque matin.",
+      "highlightMetric": "VFC 71.0 ms · +8.4",
+      "ctaLabel": "Lire la Lettre",
+      "ctaPath": "/showcase#letter"
+    }
+  ],
   "demoUrl": "/app?demo=1",
   "showcasePath": "/showcase",
   "repoUrl": "https://github.com/maximelrnt/biotwin-athlete-os",
